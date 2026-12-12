@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Dataset files
+data/raw/
+data/processed/
+data/downloads/
+*.parquet
+*.h5
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+models/
+checkpoints/
+
+# Training logs
+logs/
+runs/
+wandb/
+tensorboard/
+
+# Credentials
+.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+
+# IDE
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
