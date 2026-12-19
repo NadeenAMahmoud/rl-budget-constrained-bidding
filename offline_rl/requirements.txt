@@ -1,0 +1,6 @@
+d3rlpy>=2.8,<3
+numpy
+pandas
+scipy
+gymnasium
+stable-baselines3

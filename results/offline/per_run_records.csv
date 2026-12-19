@@ -1,0 +1,2 @@
+run_id,algorithm,seed,budget_level,reward_variant,state_variant,status,split
+CQL_medium_raw_full_seed0,CQL,0,medium,raw,full,unfinished,val

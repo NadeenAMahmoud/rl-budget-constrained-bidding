@@ -1,0 +1,49 @@
+{
+  "algorithm": "CQL",
+  "budgets": ["low", "medium", "high"],
+  "reward_variants": ["raw", "shaped"],
+  "seeds": [0, 1, 2],
+  "pilot": {
+    "budget": "medium",
+    "reward_variant": "raw",
+    "seed": 0,
+    "timesteps": 5000
+  },
+  "train_timesteps": 200000,
+  "curve_interval_steps": 5000,
+  "validation_seed": 1000,
+  "validation_only": true,
+  "tuning_grid": {
+    "conservative_weight": [2.0, 5.0, 10.0],
+    "actor_learning_rate": [0.0001, 0.0003],
+    "critic_learning_rate": [0.0003],
+    "batch_size": [256],
+    "gamma": [0.99]
+  },
+  "tuning_settings": {
+    "budgets": ["medium"],
+    "reward_variants": ["raw", "shaped"],
+    "seeds": [0, 1]
+  },
+  "frozen_hyperparameters": {
+    "batch_size": 256,
+    "gamma": 0.99,
+    "actor_learning_rate": 0.0001,
+    "critic_learning_rate": 0.0003,
+    "conservative_weight": 5.0,
+    "n_action_samples": 10,
+    "n_critics": 2,
+    "tau": 0.005
+  },
+  "frozen_hyperparameters_status": "provisional_pending_validation_tuning",
+  "behavior_policy": {
+    "name": "value-proportional",
+    "coefficient": 1.0,
+    "seed": 0
+  },
+  "matrix_counts": {
+    "main": 18,
+    "state_ablation": 3,
+    "total": 21
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "unfinished",
+  "algorithm": "CQL",
+  "seed": 0,
+  "budget": "medium",
+  "reward_variant": "raw",
+  "state_variant": "full",
+  "error": "[Errno 2] No such file or directory: 'environment/outputs/full/run_config.json'"
+}
