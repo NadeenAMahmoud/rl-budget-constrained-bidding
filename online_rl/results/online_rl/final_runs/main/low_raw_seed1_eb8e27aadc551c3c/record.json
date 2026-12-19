@@ -1,0 +1,80 @@
+{
+  "fingerprint": "eb8e27aadc551c3c",
+  "identity": {
+    "mode": "full",
+    "data_fingerprint": "9af738468a61994e",
+    "env": {
+      "price_source": "competitor",
+      "max_bid_coef": 12.5,
+      "min_remaining_budget": 0.1,
+      "soft_spend_cap": 1.5,
+      "budget_levels": {
+        "low": 0.5,
+        "medium": 1.0,
+        "high": 2.0
+      },
+      "max_val_episodes": 96,
+      "max_test_episodes": null,
+      "episode_subset_seed": 0,
+      "eval_seed": 1000
+    },
+    "env_version": "2026-12-18",
+    "rl_code_version": "2026-12-14",
+    "algorithm": "SAC",
+    "hyperparams": {
+      "learning_rate": 0.0003,
+      "buffer_size": 200000,
+      "learning_starts": 1000,
+      "batch_size": 256,
+      "gamma": 1.0,
+      "tau": 0.005,
+      "ent_coef": "auto",
+      "net_arch": [
+        128,
+        128
+      ]
+    },
+    "seed": 1,
+    "budget_level": "low",
+    "reward": "raw",
+    "reward_params": {
+      "normalize": true,
+      "use_expected": false
+    },
+    "budget_mode": "hard",
+    "use_budget_features": true,
+    "timesteps": 200000
+  },
+  "run_dir": "/kaggle/working/rl-project/outputs/full/online_rl/main/low_raw_seed1_eb8e27aadc551c3c",
+  "status": "done",
+  "trained": true,
+  "train_seconds": 2606.4617369174957,
+  "timesteps_done": 200000,
+  "restarts": 0,
+  "val": {
+    "episodes": 96,
+    "total_conversions": 17.614583333333332,
+    "total_expected_conversions": 17.861329874457926,
+    "total_spend": 1541.2703388701968,
+    "budget_utilization": 0.9838909173334449,
+    "aggregate_cpa": 87.4996762457356,
+    "cpa_violation_rate": 0.4375,
+    "score": 14.134694904514982,
+    "overspend": 0.0,
+    "overspend_episode_rate": 0.0,
+    "hard_budget_violations": 0
+  },
+  "test": {
+    "episodes": 192,
+    "total_conversions": 17.791666666666668,
+    "total_expected_conversions": 17.853318891748888,
+    "total_spend": 1559.7949630655542,
+    "budget_utilization": 0.9973727819096864,
+    "aggregate_cpa": 87.6699745048555,
+    "cpa_violation_rate": 0.4947916666666667,
+    "score": 14.335156880971603,
+    "overspend": 0.0,
+    "overspend_episode_rate": 0.0,
+    "hard_budget_violations": 0
+  }
+}

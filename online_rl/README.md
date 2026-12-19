@@ -82,33 +82,38 @@ The revised submission plan reduces the original 54 remaining runs to 21 while r
 
 Budget multipliers are 0.5×, 1× and 2× the reference campaign budget. The state ablation removes `budget_left_ratio`, `remaining_budget_ref` and `last_spend_ref`; its comparison uses the matching full-state main runs. Raw rewards maximize conversions, while shaped rewards also penalize underspend and violations of the target CPA at episode termination.
 
-The revised protocol reduces the original five-seed design to three seeds and requires mentor confirmation. State-ablation findings are limited to the medium-budget setting.
+The revised protocol reduces the original five-seed design to three seeds; confirmation was recorded before test evaluation. State-ablation findings are limited to the medium-budget setting.
 
-## Preliminary validation results
+## Final held-out results
 
-The following results were recovered from the executed notebook of the first completed training pass. Values are mean simulated conversions ± sample standard deviation across three seeds per setting.
+All 21 required runs completed, and all were evaluated on the same 192 held-out episodes (periods 16–19). Values are mean conversions per episode ± sample standard deviation across three training seeds.
 
 | Budget | Raw reward | Shaped reward |
 | :--- | ---: | ---: |
-| Low | 16.79 ± 0.71 | 16.79 ± 0.87 |
-| Medium | 32.68 ± 1.15 | 31.74 ± 0.50 |
-| High | 58.80 ± 1.78 | 57.81 ± 0.30 |
+| Low | 16.95 ± 0.73 | 16.89 ± 0.60 |
+| Medium | 32.84 ± 1.41 | 31.66 ± 0.38 |
+| High | 60.55 ± 1.34 | 59.41 ± 0.38 |
 
-Shaped reward did not increase mean validation conversions in these runs. A complete interpretation must also consider CPA, budget utilization, stability and the final statistical comparison. No superiority over the classical or offline RL baselines is claimed here.
+Raw reward had higher mean conversions at all three budget levels in this experiment; statistical significance has not been established. The shaped reward also did not reduce the observed CPA violation rates on average. Hard-budget violations were zero across all 4,032 test rollouts (3,456 main and 576 reduced-state rollouts). These rollouts reuse the same 192 test episodes and are not independent observations.
+
+### State ablation
+
+| Medium budget, shaped reward | Mean conversions | Mean budget utilization | Mean aggregate CPA |
+| :--- | ---: | ---: | ---: |
+| Full state | 31.66 | 98.88% | 97.46 |
+| Reduced state | 16.81 | 99.93% | 185.97 |
+
+Removing the explicit budget features reduced mean conversions by 46.9%. This is a descriptive result for the medium-budget shaped-reward setting, not a claim across all settings. Remaining features still carry indirect budget information (the validation diagnostic reported R² = 0.906).
 
 ### Current status
 
-- [x] Reward implementation and tests (8/8 passed)
-- [x] PPO / SAC pilot (4 runs)
-- [x] Hyperparameter tuning (12 runs)
-- [x] Reward tuning (6 runs)
-- [x] Frozen configuration and parallel-GPU benchmark
-- [x] First 21-run training pass completed; validation summaries recovered
-- [ ] Persisted final model artifacts from the replacement training pass
-- [ ] Final state-ablation analysis and held-out test evaluation
-- [ ] Unified comparison with offline RL and five non-RL baselines
+- [x] Reward tests, pilot and tuning
+- [x] 18 main runs and 3 state-ablation runs
+- [x] Model artifacts saved and final test gate passed
+- [x] Held-out evaluation, training curves and failure diagnostics
+- [ ] Team-level comparison with offline RL and non-RL baselines, IQM and bootstrap confidence intervals
 
-The first 21-run pass completed without reported training failures, but its final model files were lost when the interactive session ended. A replacement run is being executed as a saved Kaggle version. The recovered validation results are evidence from the earlier pass, not results from the replacement run or the test set. The 22 pilot and tuning models were backed up separately.
+Final test tables are in [results/online_rl/evaluation](results/online_rl/evaluation). Use the saved final run rather than the earlier recovered validation evidence. The revised scope was confirmed by the team member before the evaluation and is recorded as confirmed in the run manifest.
 
 ## Repository structure
 
@@ -129,7 +134,11 @@ online_rl/                         # This module
 ├── results/online_rl/
 │   ├── selected_algorithm.json
 │   ├── frozen_config.json
-│   └── pilot_tuning_validation.csv
+│   ├── pilot_tuning_validation.csv
+│   ├── scope_revised.json
+│   ├── evaluation/
+│   ├── figures/
+│   └── final_runs/
 ├── RUN_INSTRUCTIONS.md
 ├── requirements.txt
 └── README.md

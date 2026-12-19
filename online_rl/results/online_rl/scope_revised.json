@@ -1,0 +1,45 @@
+{
+  "scope": "revised",
+  "confirmed": true,
+  "note": "Reduced scope for the December 2026 deadline (5 -> 3 seeds, no soft-budget runs). Needs mentor confirmation.",
+  "main_seeds": [
+    0,
+    1,
+    2
+  ],
+  "state_ablation": {
+    "levels": [
+      "medium"
+    ],
+    "reward": "shaped",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "frozen_tuning_fingerprint": "627c4dfac3a4688b",
+  "required": {
+    "low_raw_seed0": "f0b9307b25875432",
+    "low_raw_seed1": "eb8e27aadc551c3c",
+    "low_raw_seed2": "c0ca7feb0adf0f6e",
+    "low_shaped_seed0": "fda4fa283c5fe3cf",
+    "low_shaped_seed1": "55574ceab1a347a5",
+    "low_shaped_seed2": "d1d63ef403f45b43",
+    "medium_raw_seed0": "6c17043a20d5c2a0",
+    "medium_raw_seed1": "b15de01e43aff1a7",
+    "medium_raw_seed2": "7f00bded06145082",
+    "medium_shaped_seed0": "36b00912744055fd",
+    "medium_shaped_seed1": "0df3a8212332a402",
+    "medium_shaped_seed2": "c8418267717d5bf0",
+    "high_raw_seed0": "17ee5b99f6642a3f",
+    "high_raw_seed1": "680964ceda4e758d",
+    "high_raw_seed2": "9ceaf0ca701ff509",
+    "high_shaped_seed0": "0e3d64cb6986f847",
+    "high_shaped_seed1": "6d8c8be71588687e",
+    "high_shaped_seed2": "df4d86cbe57dc462",
+    "reduced_medium_shaped_seed0": "59cd87fe93232bca",
+    "reduced_medium_shaped_seed1": "8f02b4c917fe2502",
+    "reduced_medium_shaped_seed2": "96588b4c533e792c"
+  }
+}
