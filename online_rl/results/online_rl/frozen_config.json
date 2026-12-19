@@ -1,0 +1,68 @@
+{
+  "algorithm": "SAC",
+  "hyperparams": {
+    "learning_rate": 0.0003,
+    "buffer_size": 200000,
+    "learning_starts": 1000,
+    "batch_size": 256,
+    "gamma": 1.0,
+    "tau": 0.005,
+    "ent_coef": "auto",
+    "net_arch": [
+      128,
+      128
+    ]
+  },
+  "reward_params": {
+    "normalize": true,
+    "use_expected": false,
+    "target_utilization": 0.8,
+    "underspend_coef": 1.0,
+    "cpa_coef": 1.0,
+    "overspend_coef": 2.0
+  },
+  "main_timesteps": 200000,
+  "main_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "budget_levels": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "rewards": [
+    "raw",
+    "shaped"
+  ],
+  "removed_budget_features": [
+    "budget_left_ratio",
+    "remaining_budget_ref",
+    "last_spend_ref"
+  ],
+  "ablation_b_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ablation_c_seeds": [
+    0,
+    1,
+    2
+  ],
+  "ablation_c_overspend_coefs": [
+    0.5,
+    2.0,
+    8.0
+  ],
+  "ablation_c_budget_level": "medium",
+  "tuning_fingerprint": "627c4dfac3a4688b",
+  "data_fingerprint": "9af738468a61994e",
+  "rl_code_version": "2026-12-14",
+  "created": "2026-12-19 01:01:38"
+}

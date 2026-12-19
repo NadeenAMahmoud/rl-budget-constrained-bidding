@@ -1,0 +1,255 @@
+{
+  "_comment": "Canonical shared configuration. data, env and baselines are finalized by Khaled's notebook into outputs/<mode>/run_config.json; rewards and online_rl are Nadeen's.",
+  "data": {
+    "download_urls": {
+      "7-8": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_7-8.zip",
+      "9-10": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_9-10.zip",
+      "11-12": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_11-12.zip",
+      "13": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_13.zip",
+      "14-15": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_14-15.zip",
+      "16-17": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_16-17.zip",
+      "18-19": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_18-19.zip",
+      "20-21": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_20-21.zip",
+      "22-23": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_22-23.zip",
+      "24-25": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_24-25.zip",
+      "26-27": "https://alimama-bidding-competition.oss-cn-beijing.aliyuncs.com/share/final/autoBidding_general_track_final_data_period_26-27.zip"
+    },
+    "splits": {
+      "pilot": {
+        "train": [
+          7
+        ],
+        "val": [
+          8
+        ],
+        "test": [
+          9
+        ]
+      },
+      "full": {
+        "train": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "val": [
+          13,
+          14,
+          15
+        ],
+        "test": [
+          16,
+          17,
+          18,
+          19
+        ]
+      }
+    },
+    "eda_period": 7,
+    "num_ticks": 48,
+    "num_advertisers": 48,
+    "reserve_price": 0.0001
+  },
+  "env": {
+    "price_source": "competitor",
+    "max_bid_coef": null,
+    "action_bound_finalized": false,
+    "action_bound_rule": {
+      "quantile": "q95",
+      "round_up_to": 0.5,
+      "max_allowed": 20.0
+    },
+    "min_remaining_budget": 0.1,
+    "soft_spend_cap": 1.5,
+    "budget_levels": {
+      "low": 0.5,
+      "medium": 1.0,
+      "high": 2.0
+    },
+    "max_val_episodes": 96,
+    "max_test_episodes": null,
+    "episode_subset_seed": 0,
+    "eval_seed": 1000,
+    "cache_size": 8
+  },
+  "baselines": {
+    "n_trials": 20,
+    "selection_metric": "total_conversions",
+    "coef_low": 0.05,
+    "pid_ranges": {
+      "base_coef": [
+        0.3,
+        2.0
+      ],
+      "kp": [
+        0.0,
+        5.0
+      ],
+      "ki": [
+        0.0,
+        1.0
+      ],
+      "kd": [
+        0.0,
+        2.0
+      ]
+    },
+    "pid_integral_limit": 2.0,
+    "tuning_seed": 0
+  },
+  "rewards": {
+    "normalize": true,
+    "use_expected": false,
+    "target_utilization": 0.8,
+    "underspend_coef": 1.0,
+    "cpa_coef": 1.0,
+    "overspend_coef": 2.0
+  },
+  "online_rl": {
+    "candidate_algorithms": [
+      "PPO",
+      "SAC"
+    ],
+    "default_hyperparams": {
+      "PPO": {
+        "learning_rate": 0.0003,
+        "n_steps": 2048,
+        "batch_size": 64,
+        "n_epochs": 10,
+        "gamma": 1.0,
+        "gae_lambda": 0.95,
+        "ent_coef": 0.0,
+        "net_arch": [
+          64,
+          64
+        ]
+      },
+      "SAC": {
+        "learning_rate": 0.0003,
+        "buffer_size": 200000,
+        "learning_starts": 1000,
+        "batch_size": 256,
+        "gamma": 1.0,
+        "tau": 0.005,
+        "ent_coef": "auto",
+        "net_arch": [
+          64,
+          64
+        ]
+      }
+    },
+    "pilot_timesteps": 50000,
+    "pilot_seeds": [
+      0,
+      1
+    ],
+    "smoke_timesteps": 2048,
+    "tuning_timesteps": 100000,
+    "tuning_seeds": [
+      0,
+      1
+    ],
+    "main_timesteps": 200000,
+    "main_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "checkpoint_freq": 20000,
+    "ablation_b_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ablation_c_seeds": [
+      0,
+      1,
+      2
+    ],
+    "ablation_c_overspend_coefs": [
+      0.5,
+      2.0,
+      8.0
+    ],
+    "ablation_c_budget_level": "medium",
+    "device": "cpu",
+    "hp_changes": {
+      "PPO": [
+        {},
+        {
+          "learning_rate": 0.0001
+        },
+        {
+          "gamma": 0.99
+        },
+        {
+          "net_arch": [
+            128,
+            128
+          ]
+        },
+        {
+          "n_steps": 1024
+        },
+        {
+          "ent_coef": 0.01
+        }
+      ],
+      "SAC": [
+        {},
+        {
+          "learning_rate": 0.0001
+        },
+        {
+          "gamma": 0.99
+        },
+        {
+          "net_arch": [
+            128,
+            128
+          ]
+        },
+        {
+          "batch_size": 128
+        },
+        {
+          "tau": 0.01
+        }
+      ]
+    },
+    "reward_penalty_coefs": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "tuning_budget_level": "medium",
+    "required_ablations": [
+      "state",
+      "soft_budget"
+    ],
+    "revised_scope": {
+      "main_seeds": [
+        0,
+        1,
+        2
+      ],
+      "state_ablation_budget_level": "medium",
+      "state_ablation_reward": "shaped",
+      "state_ablation_seeds": [
+        0,
+        1,
+        2
+      ],
+      "required_runs": 21,
+      "note": "Reduced scope for the December 2026 deadline (5 -> 3 seeds, no soft-budget runs). Needs mentor confirmation."
+    },
+    "benchmark_timesteps": 6000
+  }
+}

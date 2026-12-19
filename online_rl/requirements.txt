@@ -1,0 +1,7 @@
+# Kaggle already provides numpy, pandas, pyarrow, matplotlib, psutil, torch and pytest.
+# The notebooks install stable-baselines3 only if it is missing, pinned to Kaggle's existing torch version.
+# APIs were read from the source of stable-baselines3 2.9.2 and gymnasium 1.4.0 (not runtime-tested on Kaggle).
+# stable-baselines3 2.9.2 requires torch>=2.8 and gymnasium>=0.29.1,<2.0; pip picks a release that fits the installed torch.
+stable-baselines3>=2.4,<3
+gymnasium>=0.29.1,<2
+pytest>=7
