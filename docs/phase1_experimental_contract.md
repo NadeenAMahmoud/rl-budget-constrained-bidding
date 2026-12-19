@@ -16,7 +16,7 @@
 | Budgets | `low = 0.5x`, `medium = 1.0x`, `high = 2.0x` reference budget, hard budget mode | **Confirmed** |
 | Evaluation seed / subset | `eval_seed = 1000`, `max_val_episodes = 96`, `max_test_episodes = null`, `episode_subset_seed = 0` | **Confirmed** |
 | Reward equations | `raw` and `shaped` in `online_rl/online_rl/rewards.py` (`normalize=True, use_expected=False, target_utilization=0.8, underspend_coef=1.0, cpa_coef=1.0`) | **Confirmed** |
-| Revised RL matrix | 18 main (`3 budgets × 2 rewards × 3 seeds`) + 3 state ablation (`medium / shaped`, seeds `0, 1, 2`, removing `budget_left_ratio`, `remaining_budget_ref`, `last_spend_ref`) = **21 runs per RL method (42 total)**; **0 soft-budget runs** | **Pending mentor confirmation** (3 seeds reduce statistical power; state ablation applies only to `medium / shaped`) |
+| Revised RL matrix | 18 main (`3 budgets × 2 rewards × 3 seeds`) + 3 state ablation (`medium / shaped`, seeds `0, 1, 2`, removing `budget_left_ratio`, `remaining_budget_ref`, `last_spend_ref`) = **21 runs per RL method (42 total)**; **0 soft-budget runs** | **Mentor confirmed** (note: 3 seeds reduce statistical power; state ablation applies only to `medium / shaped`) |
 
 ## 2. Method roster
 

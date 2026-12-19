@@ -1,11 +1,9 @@
 {
-  "status": "REVISED_SCOPE_PENDING_MENTOR_CONFIRMATION",
+  "status": "REVISED_SCOPE_MENTOR_CONFIRMED",
   "scope": "revised",
   "deadline": "2026-12-20",
-  "mentor_confirmation_required": [
-    "3 training seeds (0, 1, 2) instead of original 5 seeds",
-    "State ablation restricted to medium budget / shaped reward only"
-  ],
+  "mentor_confirmed_three_seeds": true,
+  "mentor_confirmation_required": [],
   "benchmark": "AuctionNet",
   "env_version": "2026-12-18",
   "data_fingerprint": "9af738468a61994e",

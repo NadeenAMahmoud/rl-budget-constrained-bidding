@@ -418,7 +418,7 @@ def main() -> None:
         frozen_non_rl_methods=sorted(NON_RL_METHODS),
         env_version=handoff["env_version"],
         data_fingerprint=handoff["data_fingerprint"],
-        mentor_confirmed_three_seeds=False,
+        mentor_confirmed_three_seeds=True,
     )
     (out_dir / "test_gate_status.json").write_text(json.dumps(gate_report, indent=2), encoding="utf-8")
 

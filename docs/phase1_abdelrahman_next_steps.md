@@ -14,5 +14,5 @@
 2. **Wait for remaining dependencies to open held-out test gate (`evaluation/test_gate.py`):**
    - Nadeen's replacement 21-run SAC models/records/curves (`online_rl`: 0/21 on GitHub yet)
    - Yasmin's 21-run CQL models/records/curves (`offline_rl`: 0/21 on GitHub yet)
-   - Mentor confirmation for reducing `5 -> 3` seeds (`0, 1, 2`)
+   - ~~Mentor confirmation for reducing `5 -> 3` seeds (`0, 1, 2`)~~ — **Confirmed** (keep reduced-power and `medium/shaped`-only ablation caveats in the paper)
 3. **After gate opens:** Evaluate all 7 methods once on held-out test periods `16–19`, generate final tables/figures, and finalize the paper sections.

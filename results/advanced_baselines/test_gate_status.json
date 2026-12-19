@@ -1,7 +1,7 @@
 {
   "gate_open": false,
   "scope": "revised_21_runs_per_rl_method",
-  "mentor_confirmed_three_seeds": false,
+  "mentor_confirmed_three_seeds": true,
   "non_rl_ready": [
     "contextual_bandit",
     "fixed",
@@ -321,7 +321,6 @@
     ]
   },
   "blockers": [
-    "Mentor confirmation for 3-seed revised scope (0, 1, 2) is not recorded.",
     "offline_rl: 0/21 revised-scope runs ready (21 missing)",
     "online_rl: 0/21 revised-scope runs ready (21 missing)"
   ]
