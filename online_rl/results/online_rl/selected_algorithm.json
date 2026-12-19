@@ -1,0 +1,19 @@
+{
+  "algorithm": "SAC",
+  "rationale": "gap 7.531, seed std 2.305: higher conversions",
+  "pilot_fingerprint": "76675c7817421748",
+  "summary": [
+    {
+      "algorithm": "PPO",
+      "val_conversions": 22.161458333333336,
+      "val_conversions_std": 2.3054627344936414,
+      "train_seconds": 132.1507934331894
+    },
+    {
+      "algorithm": "SAC",
+      "val_conversions": 29.692708333333336,
+      "val_conversions_std": 2.2170743868453204,
+      "train_seconds": 506.0871551036835
+    }
+  ]
+}
