@@ -1,0 +1,126 @@
+{
+  "env_version": "2026-12-18",
+  "data_fingerprint": "9af738468a61994e",
+  "prep_fingerprint": "322383f62f69ea5d",
+  "run_config_fingerprint": "bb8274cca9ef7b08",
+  "max_bid_coef": 12.5,
+  "split_used": "val_only (periods 13-15, 96 episodes; test periods 16-19 UNTOUCHED)",
+  "eval_seed": 1000,
+  "lp_train_calibration": {
+    "low": {
+      "n_episodes": 288,
+      "alpha_median": 0.798044032923774,
+      "alpha_mean": 0.8825140859032943,
+      "alpha_q25": 0.5994393795800936,
+      "alpha_q75": 1.07997467981446,
+      "alpha_q60": 0.9022361124482055,
+      "alpha_q40": 0.712196680813664,
+      "lambda_median": 1.253082597021912
+    },
+    "medium": {
+      "n_episodes": 288,
+      "alpha_median": 0.936902132236691,
+      "alpha_mean": 1.0394278284229064,
+      "alpha_q25": 0.6996635437693639,
+      "alpha_q75": 1.306936410995383,
+      "alpha_q60": 1.0612067066453887,
+      "alpha_q40": 0.8301112493862897,
+      "lambda_median": 1.0673499113650742
+    },
+    "high": {
+      "n_episodes": 288,
+      "alpha_median": 1.1336987441114936,
+      "alpha_mean": 1.2914826153660899,
+      "alpha_q25": 0.8398084799755272,
+      "alpha_q75": 1.6299949326956402,
+      "alpha_q60": 1.313610445869392,
+      "alpha_q40": 1.0225851523516458,
+      "lambda_median": 0.8820800548109045
+    }
+  },
+  "selected": {
+    "lp_pacing": {
+      "low": {
+        "mode": "static",
+        "anchor": "alpha_q75",
+        "alpha_init": 1.07997467981446,
+        "eta": 0.0,
+        "scale_mult": 1.0,
+        "total_conversions": 17.072916666666668,
+        "aggregate_cpa": 71.17435468243045,
+        "budget_utilization": 0.8381423278466382,
+        "cpa_violation_rate": 0.2916666666666667,
+        "score": 16.388162433353873
+      },
+      "medium": {
+        "mode": "static",
+        "anchor": "alpha_q75",
+        "alpha_init": 1.306936410995383,
+        "eta": 0.0,
+        "scale_mult": 1.0,
+        "total_conversions": 30.5625,
+        "aggregate_cpa": 82.995333408801,
+        "budget_utilization": 0.8672141281882375,
+        "cpa_violation_rate": 0.4375,
+        "score": 27.891762752723313
+      },
+      "high": {
+        "mode": "dual_adaptive",
+        "anchor": "alpha_median*0.75",
+        "alpha_init": 1.1336987441114936,
+        "eta": 0.5,
+        "scale_mult": 0.75,
+        "total_conversions": 53.875,
+        "aggregate_cpa": 106.80278946691223,
+        "budget_utilization": 0.9247248595117895,
+        "cpa_violation_rate": 0.625,
+        "score": 36.990383646641
+      }
+    },
+    "contextual_bandit": {
+      "low": {
+        "grid_name": "narrow7",
+        "actions": "[0.5, 0.9, 1.25, 1.6, 2.0, 2.5, 3.2]",
+        "alpha": 0.25,
+        "ridge": 1.0,
+        "n_passes": 1,
+        "reward_mode": "shaped",
+        "total_conversions": 14.177083333333334,
+        "aggregate_cpa": 106.34964587109151,
+        "budget_utilization": 0.9755866223546278,
+        "cpa_violation_rate": 0.8020833333333334,
+        "score": 9.371838748490068,
+        "checkpoint": "results\\advanced_baselines\\checkpoints\\linucb_low_seed0.npz"
+      },
+      "medium": {
+        "grid_name": "narrow7",
+        "actions": "[0.5, 0.9, 1.25, 1.6, 2.0, 2.5, 3.2]",
+        "alpha": 0.25,
+        "ridge": 1.0,
+        "n_passes": 1,
+        "reward_mode": "shaped",
+        "total_conversions": 24.802083333333332,
+        "aggregate_cpa": 119.85900268390468,
+        "budget_utilization": 0.9663649070008673,
+        "cpa_violation_rate": 0.8958333333333334,
+        "score": 13.283330332637634,
+        "checkpoint": "results\\advanced_baselines\\checkpoints\\linucb_medium_seed0.npz"
+      },
+      "high": {
+        "grid_name": "narrow7",
+        "actions": "[0.5, 0.9, 1.25, 1.6, 2.0, 2.5, 3.2]",
+        "alpha": 0.25,
+        "ridge": 10.0,
+        "n_passes": 1,
+        "reward_mode": "shaped",
+        "total_conversions": 50.802083333333336,
+        "aggregate_cpa": 119.38911106777051,
+        "budget_utilization": 0.9805382771710285,
+        "cpa_violation_rate": 0.9166666666666666,
+        "score": 28.070914694346353,
+        "checkpoint": "results\\advanced_baselines\\checkpoints\\linucb_high_seed0.npz"
+      }
+    }
+  },
+  "created_elapsed_sec": 471.38
+}

@@ -15,6 +15,11 @@ env/
 data/raw/
 data/processed/
 data/downloads/
+results/rl-project/
+results/__results___files/
+results/.virtual_documents/
+*.npy
+*.npz
 *.parquet
 *.h5
 

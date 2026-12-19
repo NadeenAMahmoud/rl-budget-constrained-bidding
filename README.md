@@ -42,7 +42,17 @@ Four team members own data/environment, online RL, offline RL, and evaluation/ad
 | 14 | Final manuscript, repository, mentor comment and demo preparation |
 
 ## Project status
-Initial repository scaffold. No experiments, trained weights, or benchmark results are included yet. Environment and installation instructions will be finalized after the benchmark pilot.
+Initial repository scaffold with Phase 1 evaluation utilities and preparation artifacts. No completed full-study experiments, trained weights, or benchmark comparison results are included yet. The shared AuctionNet environment and approved full-study configuration are still required for integration.
+
+### Phase 1 additions (Abdelrahman)
+- `docs/phase1_experimental_contract.md`: shared metrics, leakage controls, and decisions awaiting team approval.
+- `experiments/result_schema.py`: episode-result validation and safe CPA/ROAS derivation.
+- `experiments/run_config_template.json`: explicitly unapproved template; unknown values are marked pending.
+- `baselines/phase1_policy_prototypes.py`: environment-agnostic LP dual and LinUCB prototypes.
+- `baselines/PHASE1_ADVANCED_BASELINES.md`: formulations, assumptions and integration gates.
+- `docs/phase1_abdelrahman_next_steps.md`: handoffs and next actions.
+
+The new policy prototypes are unit-tested in isolation only. They are not integrated with AuctionNet and must not be described as benchmark results. The primary objective and genuine conversion-value definition remain pending team approval.
 
 ## Reference
 [AuctionNet: A Novel Benchmark for Decision-Making in Large-Scale Games](https://arxiv.org/abs/2412.10798).
