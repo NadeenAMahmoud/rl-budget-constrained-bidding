@@ -40,7 +40,7 @@ CQL tuning is performed only on medium-budget validation episodes. Held-out test
 - batch size: `256`
 - gamma: `0.99`
 
-This is 6 configurations per reward variant. Initial tuning uses medium budget, raw and shaped rewards, and seeds `0, 1`. The selected hyperparameters are frozen in `offline_rl/experiments/offline_cql.json` only after validation results are recorded.
+This is 6 configurations per reward variant. The tuning grid uses medium budget, both raw and shaped rewards, 50,000 CQL steps, and seed `0`. The selected hyperparameters are frozen in `offline_rl/experiments/offline_cql.json` only after validation results are recorded.
 
 ## Run matrix
 
