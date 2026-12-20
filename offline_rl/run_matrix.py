@@ -2,6 +2,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -46,7 +47,9 @@ def run_one(handoff_config, offline_config, budget, reward, state_variant, seed,
     record_path = run_dir / "record.json"
     model_path = run_dir / "final_model.d3"
     if resume and record_path.exists() and model_path.exists():
-        return load_json(record_path)
+        old_record = load_json(record_path)
+        if old_record.get("status") == "done":
+            return old_record
 
     data = np.load(ds_path)
     dataset = MDPDataset(observations=data["observations"], actions=data["actions"],
@@ -60,26 +63,53 @@ def run_one(handoff_config, offline_config, budget, reward, state_variant, seed,
                      conservative_weight=hp["conservative_weight"],
                      n_action_samples=hp["n_action_samples"],
                      n_critics=hp["n_critics"],
-                     tau=hp["tau"]).create(device="cpu")
+                     tau=hp["tau"]).create(device=os.getenv("CQL_DEVICE", "cpu"))
 
     curve_path = run_dir / "training_curves.csv"
     started = time.time()
     record = {"status": "running", "algorithm": "CQL", "seed": seed,
               "budget": budget, "reward_variant": reward,
               "state_variant": state_variant,
-              "config": hp, "run_dir": str(run_dir)}
+              "config": hp, "run_dir": str(run_dir), "timesteps_done": 0,
+              "train_seconds": 0.0}
+    if resume and record_path.exists() and model_path.exists():
+        try:
+            old_record = load_json(record_path)
+            if old_record.get("timesteps_done", 0) > 0:
+                record = old_record
+                algo.load_model(str(model_path))
+        except Exception:
+            record["timesteps_done"] = 0
+
     with open(record_path, "w") as f:
         json.dump(record, f, indent=2)
 
-    metrics = algo.fit(dataset, n_steps=(timesteps or offline_config["train_timesteps"]),
-                       n_steps_per_epoch=offline_config["curve_interval_steps"],
-                       logging_steps=offline_config["curve_interval_steps"],
-                       show_progress=False)
-    rows = [{"step": int(step), **{str(k): float(v) for k, v in values.items()}}
-            for step, values in metrics]
-    if rows:
-        pd.DataFrame(rows).to_csv(curve_path, index=False)
-    algo.save_model(str(model_path))
+    target_steps = timesteps or offline_config["train_timesteps"]
+    completed_steps = int(record.get("timesteps_done", 0))
+    interval = offline_config["curve_interval_steps"]
+    all_rows = []
+    if curve_path.exists():
+        try:
+            all_rows = pd.read_csv(curve_path).to_dict("records")
+        except Exception:
+            all_rows = []
+
+    while completed_steps < target_steps:
+        chunk = min(interval, target_steps - completed_steps)
+        metrics = algo.fit(dataset, n_steps=chunk,
+                           n_steps_per_epoch=chunk,
+                           logging_steps=min(500, chunk),
+                           show_progress=False)
+        completed_steps += chunk
+        all_rows.extend({"step": int(completed_steps), **{str(k): float(v) for k, v in values.items()}}
+                        for step, values in metrics)
+        algo.save_model(str(model_path))
+        record["timesteps_done"] = completed_steps
+        record["train_seconds"] = float(time.time() - started) + float(record.get("train_seconds", 0.0))
+        with open(record_path, "w") as f:
+            json.dump(record, f, indent=2)
+    if all_rows:
+        pd.DataFrame(all_rows).drop_duplicates(subset=["step"], keep="last").to_csv(curve_path, index=False)
 
     # Validation-only policy rollouts; held-out test is never loaded or evaluated here.
     reward_fn = make_reward_fn(reward, config["rewards"])

@@ -1,0 +1,13 @@
+run_id,status,reward,seed,conservative_weight,actor_learning_rate,mean_total_conversions,hard_budget_violations,error
+tune_medium_raw_c2.0_lr0.0001_seed0,done,raw,0,2.0,0.0001,24.375,0,
+tune_medium_raw_c2.0_lr0.0003_seed0,done,raw,0,2.0,0.0003,26.125,0,
+tune_medium_raw_c5.0_lr0.0001_seed0,done,raw,0,5.0,0.0001,24.666666666666668,0,
+tune_medium_raw_c5.0_lr0.0003_seed0,done,raw,0,5.0,0.0003,23.34375,0,
+tune_medium_raw_c10.0_lr0.0001_seed0,done,raw,0,10.0,0.0001,27.020833333333332,0,
+tune_medium_raw_c10.0_lr0.0003_seed0,done,raw,0,10.0,0.0003,24.53125,0,
+tune_medium_shaped_c2.0_lr0.0001_seed0,done,shaped,0,2.0,0.0001,24.052083333333332,0,
+tune_medium_shaped_c2.0_lr0.0003_seed0,done,shaped,0,2.0,0.0003,25.947916666666668,0,
+tune_medium_shaped_c5.0_lr0.0001_seed0,done,shaped,0,5.0,0.0001,24.885416666666668,0,
+tune_medium_shaped_c5.0_lr0.0003_seed0,done,shaped,0,5.0,0.0003,24.75,0,
+tune_medium_shaped_c10.0_lr0.0001_seed0,done,shaped,0,10.0,0.0001,23.989583333333332,0,
+tune_medium_shaped_c10.0_lr0.0003_seed0,done,shaped,0,10.0,0.0003,23.71875,0,

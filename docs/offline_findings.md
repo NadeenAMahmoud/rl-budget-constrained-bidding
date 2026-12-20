@@ -15,6 +15,10 @@ A medium-budget, raw-reward, full-state CQL pilot completed 5,000 steps in 93.38
 
 The pilot loss output was finite and training completed without a crash; more steps are required before the loss curve is used for tuning conclusions.
 
+## Validation tuning
+
+The 12-candidate medium-budget grid completed with seed 0 on 50,000 CQL steps. The highest mean validation conversions were 27.020833 for conservative weight `10.0` and actor learning rate `0.0001` on the raw-reward run. Every tuning candidate reported zero hard-budget violations. The frozen hyperparameters are batch size `256`, gamma `0.99`, actor learning rate `0.0001`, critic learning rate `0.0003`, conservative weight `10.0`, 10 action samples, 2 critics, and tau `0.005`.
+
 ## Validation results
 
 A validation tuning grid has not yet been executed. Final CQL hyperparameters remain provisional until grid results are recorded.

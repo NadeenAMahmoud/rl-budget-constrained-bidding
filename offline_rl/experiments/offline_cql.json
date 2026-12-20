@@ -1,8 +1,19 @@
 {
   "algorithm": "CQL",
-  "budgets": ["low", "medium", "high"],
-  "reward_variants": ["raw", "shaped"],
-  "seeds": [0, 1, 2],
+  "budgets": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "reward_variants": [
+    "raw",
+    "shaped"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
   "pilot": {
     "budget": "medium",
     "reward_variant": "raw",
@@ -14,28 +25,48 @@
   "validation_seed": 1000,
   "validation_only": true,
   "tuning_grid": {
-    "conservative_weight": [2.0, 5.0, 10.0],
-    "actor_learning_rate": [0.0001, 0.0003],
-    "critic_learning_rate": [0.0003],
-    "batch_size": [256],
-    "gamma": [0.99]
+    "conservative_weight": [
+      2.0,
+      5.0,
+      10.0
+    ],
+    "actor_learning_rate": [
+      0.0001,
+      0.0003
+    ],
+    "critic_learning_rate": [
+      0.0003
+    ],
+    "batch_size": [
+      256
+    ],
+    "gamma": [
+      0.99
+    ]
   },
   "tuning_settings": {
-    "budgets": ["medium"],
-    "reward_variants": ["raw", "shaped"],
-    "seeds": [0]
+    "budgets": [
+      "medium"
+    ],
+    "reward_variants": [
+      "raw",
+      "shaped"
+    ],
+    "seeds": [
+      0
+    ]
   },
   "frozen_hyperparameters": {
     "batch_size": 256,
     "gamma": 0.99,
     "actor_learning_rate": 0.0001,
     "critic_learning_rate": 0.0003,
-    "conservative_weight": 5.0,
+    "conservative_weight": 10.0,
     "n_action_samples": 10,
     "n_critics": 2,
     "tau": 0.005
   },
-  "frozen_hyperparameters_status": "provisional_pending_validation_tuning",
+  "frozen_hyperparameters_status": "frozen_by_validation_tuning",
   "behavior_policy": {
     "name": "value-proportional",
     "coefficient": 1.0,
@@ -45,5 +76,14 @@
     "main": 18,
     "state_ablation": 3,
     "total": 21
+  },
+  "frozen_selection": {
+    "run_id": "tune_medium_raw_c10.0_lr0.0001_seed0",
+    "reward_variant": "raw",
+    "seed": 0,
+    "metric": "mean_total_conversions",
+    "mean_total_conversions": 27.020833333333332,
+    "hard_budget_violations": 0,
+    "rationale": "Highest mean validation conversions among completed medium-budget grid results"
   }
 }

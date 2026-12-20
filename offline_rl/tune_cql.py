@@ -1,5 +1,6 @@
 import csv
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -106,7 +107,7 @@ def main():
                                  critic_learning_rate=hp["critic_learning_rate"],
                                  conservative_weight=hp["conservative_weight"],
                                  n_action_samples=hp["n_action_samples"],
-                                 n_critics=hp["n_critics"], tau=hp["tau"]).create(device="cpu")
+                                 n_critics=hp["n_critics"], tau=hp["tau"]).create(device=os.getenv("CQL_DEVICE", "cpu"))
                 start = time.time()
                 metrics = algo.fit(dataset, n_steps=tuning_timesteps,
                                    n_steps_per_epoch=5000, logging_steps=500,
