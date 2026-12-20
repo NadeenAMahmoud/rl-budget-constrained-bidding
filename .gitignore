@@ -50,3 +50,7 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.log
+
+# External handoff and large datasets
+handoff/
+*.zip
