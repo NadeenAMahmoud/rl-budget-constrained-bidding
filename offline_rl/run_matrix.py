@@ -101,6 +101,7 @@ def run_one(handoff_config, offline_config, budget, reward, state_variant, seed,
                            logging_steps=min(500, chunk),
                            show_progress=False)
         completed_steps += chunk
+        print(f"[{run_name(budget, reward, state_variant, seed)}] Training step {completed_steps}/{target_steps}", flush=True)
         all_rows.extend({"step": int(completed_steps), **{str(k): float(v) for k, v in values.items()}}
                         for step, values in metrics)
         algo.save_model(str(model_path))
@@ -185,7 +186,8 @@ def main():
                 runs.append(("medium", "shaped", "no_budget_features", 1))
                 runs.append(("medium", "shaped", "no_budget_features", 2))
 
-    for budget, reward, state_variant, seed in runs:
+    matrix_start = time.time()
+    for run_position, (budget, reward, state_variant, seed) in enumerate(runs, start=1):
         run_id = run_name(budget, reward, state_variant, seed)
         try:
             record = run_one(args.handoff_config, offline_config, budget, reward,
@@ -222,9 +224,15 @@ def main():
         rows.append(row_record)
         pd.DataFrame(rows).drop_duplicates(subset=["run_id"], keep="last").to_csv(per_run, index=False)
 
-    if status_path.exists():
-        status_df = pd.read_csv(status_path)
-        status_df.drop_duplicates(subset=["run_id"], keep="last").to_csv(status_path, index=False)
+        if status_path.exists():
+            status_df = pd.read_csv(status_path)
+            status_df.drop_duplicates(subset=["run_id"], keep="last").to_csv(status_path, index=False)
+
+        completed_count = int(pd.read_csv(status_path)["status"].eq("done").sum()) if status_path.exists() else 0
+        total_count = len(runs)
+        elapsed = time.time() - matrix_start
+        eta = elapsed * (total_count - run_position) / max(run_position, 1)
+        print(f"[Progress] Run {run_position}/{total_count} | done={completed_count}/{total_count} ({100.0 * completed_count / total_count:.1f}%) | elapsed={elapsed/60:.1f}m | ETA={eta/60:.1f}m", flush=True)
 
 
 if __name__ == "__main__":
