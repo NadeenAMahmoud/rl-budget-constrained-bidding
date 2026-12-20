@@ -20,8 +20,8 @@
     "seed": 0,
     "timesteps": 5000
   },
-  "train_timesteps": 50000,
-  "matrix_mode": "deadline_50k_validation_tuned",
+  "train_timesteps": 5000,
+  "matrix_mode": "deadline_5k_validation_tuned",
   "curve_interval_steps": 5000,
   "validation_seed": 1000,
   "validation_only": true,

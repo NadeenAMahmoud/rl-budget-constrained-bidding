@@ -43,3 +43,7 @@ The 5,000-step pilot took 93.38 seconds. Scaling linearly, a 200,000-step run is
 ## Deadline matrix mode
 
 For the December 20 deadline, the 21-run matrix uses 50,000 CQL steps per run rather than the 200,000-step online-style default. This horizon matches the completed validation tuning horizon and substantially reduces training time while preserving all 3 budgets, 2 reward variants, 3 seeds, and 3 medium/shaped state-ablation runs. Execution priority is seed 0 across the 18 main runs, followed by the 3 state-ablation runs, then seeds 1 and 2. GPU runs should use `CQL_DEVICE=cuda:0`; checkpoints and curves are saved every 5,000 steps.
+
+## Maximum-speed deadline matrix mode
+
+To fit the December 20 deadline, the 21-run matrix uses 5,000 CQL gradient steps per run, matching the completed pilot horizon. It preserves all budgets, reward variants, seeds, and the state ablation, but is a shorter-horizon deadline experiment rather than the original 200,000-step training protocol. GPU checkpoints and validation results are saved every run and remain resumable.

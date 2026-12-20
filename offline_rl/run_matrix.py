@@ -222,6 +222,10 @@ def main():
         rows.append(row_record)
         pd.DataFrame(rows).drop_duplicates(subset=["run_id"], keep="last").to_csv(per_run, index=False)
 
+    if status_path.exists():
+        status_df = pd.read_csv(status_path)
+        status_df.drop_duplicates(subset=["run_id"], keep="last").to_csv(status_path, index=False)
+
 
 if __name__ == "__main__":
     main()
