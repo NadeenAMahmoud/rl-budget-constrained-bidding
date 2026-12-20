@@ -1,0 +1,27 @@
+{
+  "run_id": "tune_medium_raw_c2.0_lr0.0003_seed0",
+  "status": "done",
+  "algorithm": "CQL",
+  "reward_variant": "raw",
+  "seed": 0,
+  "budget_level": "medium",
+  "hyperparameters": {
+    "conservative_weight": 2.0,
+    "actor_learning_rate": 0.0003,
+    "critic_learning_rate": 0.0003,
+    "batch_size": 256,
+    "gamma": 0.99,
+    "n_action_samples": 10,
+    "n_critics": 2,
+    "tau": 0.005
+  },
+  "timesteps": 50000,
+  "train_seconds": 879.8295300006866,
+  "val": {
+    "episodes": 96,
+    "mean_total_conversions": 26.125,
+    "mean_total_spend": 2003.4466488601563,
+    "mean_budget_utilization": 0.7180399550732176,
+    "hard_budget_violations": 0
+  }
+}
