@@ -1,0 +1,2 @@
+run_id,owner,method,family,split,budget_level,reward_type,seed,n_tuning_trials,params_or_config_path,output_csv_path,run_config_fingerprint,hard_budget_violations,status,notes
+example_pid_val,khaled,pid,classical,val,medium,none,0,20,outputs/full/results/baselines/selection.json,outputs/full/results/baselines/tuning_results.csv,TBD,0,template,"Replace/append actual runs once MODE=full executes"

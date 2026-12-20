@@ -1,0 +1,95 @@
+{
+  "status": "REVISED_SCOPE_MENTOR_CONFIRMED",
+  "scope": "revised",
+  "deadline": "2026-12-20",
+  "mentor_confirmed_three_seeds": true,
+  "mentor_confirmation_required": [],
+  "benchmark": "AuctionNet",
+  "env_version": "2026-12-18",
+  "data_fingerprint": "9af738468a61994e",
+  "prep_fingerprint": "322383f62f69ea5d",
+  "run_config_fingerprint": "bb8274cca9ef7b08",
+  "price_source": "competitor",
+  "budget_mode": "hard",
+  "min_remaining_budget": 0.1,
+  "budget_levels": {
+    "low": 0.5,
+    "medium": 1.0,
+    "high": 2.0
+  },
+  "splits": {
+    "train_periods": [7, 8, 9, 10, 11, 12],
+    "validation_periods": [13, 14, 15],
+    "test_periods": [16, 17, 18, 19],
+    "status": "CONFIRMED_FROM_KHALED_HANDOFF"
+  },
+  "num_ticks": 48,
+  "num_advertisers": 48,
+  "max_bid_coef": 12.5,
+  "action_bound_finalized": true,
+  "action_bound_rule": {
+    "quantile": "q95",
+    "round_up_to": 0.5,
+    "max_allowed": 20.0
+  },
+  "reserve_price": 0.0001,
+  "training_seeds": [0, 1, 2],
+  "evaluation_seed": 1000,
+  "episode_subset_seed": 0,
+  "max_val_episodes": 96,
+  "max_test_episodes": null,
+  "matrix": {
+    "main_budgets": ["low", "medium", "high"],
+    "main_rewards": ["raw", "shaped"],
+    "main_seeds": [0, 1, 2],
+    "main_runs_per_rl_method": 18,
+    "state_ablation": {
+      "budget_level": "medium",
+      "reward_type": "shaped",
+      "seeds": [0, 1, 2],
+      "removed_budget_features": [
+        "budget_left_ratio",
+        "remaining_budget_ref",
+        "last_spend_ref"
+      ],
+      "runs_per_rl_method": 3,
+      "reuse_matched_full_state_models": true
+    },
+    "soft_budget_runs": 0,
+    "total_runs_per_rl_method": 21,
+    "total_rl_runs_both_methods": 42
+  },
+  "reward_definitions": {
+    "source": "online_rl/online_rl/rewards.py",
+    "normalize": true,
+    "use_expected": false,
+    "scale": "max(reference_budget / max(cpa_target, 1e-8), 1e-8)",
+    "raw": "step_conversions / scale",
+    "shaped": "(step_conversions - terminated * (underspend_coef * underspend_penalty + cpa_coef * cpa_penalty)) / scale",
+    "target_utilization": 0.8,
+    "underspend_coef": 1.0,
+    "cpa_coef": 1.0
+  },
+  "online_rl_selection": {
+    "algorithm": "SAC",
+    "source": "online_rl/results/online_rl/frozen_config.json",
+    "tuning_fingerprint": "627c4dfac3a4688b"
+  },
+  "offline_rl_selection": {
+    "algorithm": "CQL",
+    "status": "PENDING_OFFLINE_RUNS"
+  },
+  "primary_metric": "total_conversions",
+  "secondary_metrics": [
+    "total_spend",
+    "budget_utilization",
+    "cpa",
+    "cpa_violation",
+    "hard_budget_violation",
+    "score",
+    "total_expected_conversions",
+    "last_tick"
+  ],
+  "conversion_value_field": null,
+  "roas_definition": "UNAVAILABLE (AuctionNet has no revenue/conversion-value data; report CPA and official score instead)"
+}

@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        INSTALL_RL: ${INSTALL_RL:-0}
+    image: rl-rtb-eval:latest
+    volumes:
+      - ./results/final_test:/app/results/final_test
+      - ./results/advanced_baselines:/app/results/advanced_baselines
+      - ./results/rl-project:/app/results/rl-project:ro
+      - ./results/team_inputs:/app/results/team_inputs:ro
