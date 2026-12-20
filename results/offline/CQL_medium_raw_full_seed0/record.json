@@ -10,22 +10,23 @@
     "gamma": 0.99,
     "actor_learning_rate": 0.0001,
     "critic_learning_rate": 0.0003,
-    "conservative_weight": 5.0,
+    "conservative_weight": 10.0,
     "n_action_samples": 10,
     "n_critics": 2,
     "tau": 0.005
   },
   "run_dir": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0",
+  "timesteps_done": 5000,
+  "train_seconds": 145.8239142894745,
   "trained": true,
   "model_checkpoint": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0/final_model.d3",
   "training_curves": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0/training_curves.csv",
-  "train_seconds": 93.37757205963135,
   "val": {
     "split": "val",
     "episodes": 96,
-    "mean_total_conversions": 25.59375,
-    "mean_total_spend": 1850.9558348999515,
-    "mean_budget_utilization": 0.6740882303646063,
+    "mean_total_conversions": 25.677083333333332,
+    "mean_total_spend": 1863.810500391565,
+    "mean_budget_utilization": 0.6779992314701273,
     "hard_budget_violations": 0
   }
 }

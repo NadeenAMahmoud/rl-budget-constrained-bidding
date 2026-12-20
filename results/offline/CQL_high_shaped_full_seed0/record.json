@@ -1,0 +1,32 @@
+{
+  "status": "done",
+  "algorithm": "CQL",
+  "seed": 0,
+  "budget": "high",
+  "reward_variant": "shaped",
+  "state_variant": "full",
+  "config": {
+    "batch_size": 256,
+    "gamma": 0.99,
+    "actor_learning_rate": 0.0001,
+    "critic_learning_rate": 0.0003,
+    "conservative_weight": 10.0,
+    "n_action_samples": 10,
+    "n_critics": 2,
+    "tau": 0.005
+  },
+  "run_dir": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_high_shaped_full_seed0",
+  "timesteps_done": 5000,
+  "train_seconds": 138.17262434959412,
+  "trained": true,
+  "model_checkpoint": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_high_shaped_full_seed0/final_model.d3",
+  "training_curves": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_high_shaped_full_seed0/training_curves.csv",
+  "val": {
+    "split": "val",
+    "episodes": 96,
+    "mean_total_conversions": 37.458333333333336,
+    "mean_total_spend": 2753.3955572244013,
+    "mean_budget_utilization": 0.5284757407383808,
+    "hard_budget_violations": 0
+  }
+}

@@ -44,7 +44,9 @@ This is 6 configurations per reward variant. The tuning grid uses medium budget,
 
 ## Run matrix
 
-The main matrix contains 3 budgets × 2 reward variants × 3 seeds = 18 runs. The state ablation contains medium budget, shaped reward, seeds `0–2`, and removes budget features = 3 runs. The ablation models are trained independently; the matched medium/shaped/full-state models are reused only for comparison, not retraining.
+The main matrix contains 3 budgets × 2 reward variants × 3 seeds = 18 runs. The state ablation contains medium budget, shaped reward, seeds `0–2`, and removes budget features = 3 runs. The ablation models are trained independently; matched medium/shaped/full-state models are reused only for comparison, not retraining.
+
+For the December 20 deadline, the completed matrix used 5,000 CQL updates per run on CUDA. This shorter horizon is explicitly identified as `deadline_5k_validation_tuned` and is not described as equivalent to a longer 200,000-step protocol. Hyperparameters remain those selected from the separate 50,000-step validation tuning grid.
 
 ## Resumption and exports
 
