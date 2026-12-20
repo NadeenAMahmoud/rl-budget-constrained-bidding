@@ -176,12 +176,14 @@ def main():
     if args.pilot:
         runs = [("medium", "raw", "full", 0)]
     else:
-        for budget in offline_config["budgets"]:
-            for reward in offline_config["reward_variants"]:
-                for seed in offline_config["seeds"]:
-                    runs.append((budget, reward, "full", seed))
         for seed in offline_config["seeds"]:
-            runs.append(("medium", "shaped", "no_budget_features", seed))
+            for budget in offline_config["budgets"]:
+                for reward in offline_config["reward_variants"]:
+                    runs.append((budget, reward, "full", seed))
+            if seed == 0:
+                runs.append(("medium", "shaped", "no_budget_features", 0))
+                runs.append(("medium", "shaped", "no_budget_features", 1))
+                runs.append(("medium", "shaped", "no_budget_features", 2))
 
     for budget, reward, state_variant, seed in runs:
         run_id = run_name(budget, reward, state_variant, seed)

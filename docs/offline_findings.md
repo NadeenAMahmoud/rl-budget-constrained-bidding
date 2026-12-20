@@ -39,3 +39,7 @@ No state-ablation results exist yet. Comparisons will be restricted to medium-bu
 ## Compute estimate
 
 The 5,000-step pilot took 93.38 seconds. Scaling linearly, a 200,000-step run is estimated at about 62 minutes on this machine. The 18 main matrix runs would therefore take roughly 18.6 hours, and the 3 state-ablation runs another 3.1 hours, before tuning or reruns. This deadline may not fit a sequential 21-run launch. Priority should be seed 0 across all 18 main settings first, then medium/shaped seeds 0–2 for the ablation, followed by seeds 1 and 2 for the main matrix.
+
+## Deadline matrix mode
+
+For the December 20 deadline, the 21-run matrix uses 50,000 CQL steps per run rather than the 200,000-step online-style default. This horizon matches the completed validation tuning horizon and substantially reduces training time while preserving all 3 budgets, 2 reward variants, 3 seeds, and 3 medium/shaped state-ablation runs. Execution priority is seed 0 across the 18 main runs, followed by the 3 state-ablation runs, then seeds 1 and 2. GPU runs should use `CQL_DEVICE=cuda:0`; checkpoints and curves are saved every 5,000 steps.
