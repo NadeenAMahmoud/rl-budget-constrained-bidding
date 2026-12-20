@@ -1,2 +1,2 @@
 run_id,status,algorithm,seed,budget,reward_variant,state_variant,model_checkpoint,training_curves,record,error
-CQL_medium_raw_full_seed0,unfinished,CQL,0,medium,raw,full,,,/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0/record.json,[Errno 2] No such file or directory: 'environment/outputs/full/run_config.json'
+CQL_medium_raw_full_seed0,done,CQL,0,medium,raw,full,/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0/final_model.d3,/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0/training_curves.csv,/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0/record.json,

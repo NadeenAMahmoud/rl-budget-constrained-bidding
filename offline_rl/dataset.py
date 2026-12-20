@@ -21,7 +21,9 @@ def load_json(path):
 
 def generate(config, budget_level, reward_name, use_budget_features=True,
              behavior_coef=1.0, behavior_seed=0, output_dir=None):
-    reward_params = config["rewards"]
+    reward_params = config.get("rewards")
+    if reward_params is None:
+        reward_params = load_json(ROOT / "online_rl" / "experiments" / "config.json")["rewards"]
     reward_fn = make_reward_fn(reward_name, reward_params)
     env = make_env(config, "train", budget_level, reward_fn=reward_fn,
                    budget_mode="hard", use_budget_features=use_budget_features)

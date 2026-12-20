@@ -35,7 +35,7 @@ def run_name(budget, reward, state_variant, seed):
 
 
 def run_one(handoff_config, offline_config, budget, reward, state_variant, seed,
-            output_root, resume=True):
+            output_root, resume=True, timesteps=None):
     config = load_json(handoff_config)
     ds_path = dataset_path(ROOT, budget, reward, state_variant)
     if not ds_path.exists():
@@ -71,7 +71,7 @@ def run_one(handoff_config, offline_config, budget, reward, state_variant, seed,
     with open(record_path, "w") as f:
         json.dump(record, f, indent=2)
 
-    metrics = algo.fit(dataset, n_steps=offline_config["train_timesteps"],
+    metrics = algo.fit(dataset, n_steps=(timesteps or offline_config["train_timesteps"]),
                        n_steps_per_epoch=offline_config["curve_interval_steps"],
                        logging_steps=offline_config["curve_interval_steps"],
                        show_progress=False)
@@ -157,7 +157,8 @@ def main():
         run_id = run_name(budget, reward, state_variant, seed)
         try:
             record = run_one(args.handoff_config, offline_config, budget, reward,
-                             state_variant, seed, output_root)
+                             state_variant, seed, output_root,
+                             timesteps=(offline_config["pilot"]["timesteps"] if args.pilot else None))
             row = [run_id, record["status"], "CQL", seed, budget, reward, state_variant,
                    record.get("model_checkpoint", ""), record.get("training_curves", ""),
                    str(output_root / run_id / "record.json"), ""]

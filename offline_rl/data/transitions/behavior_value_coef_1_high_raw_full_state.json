@@ -1,0 +1,21 @@
+{
+  "path": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/offline_rl/data/transitions/behavior_value_coef_1_high_raw_full_state.npz",
+  "transitions": 11606,
+  "episodes": 288,
+  "episode_lengths_mean": 40.298611111111114,
+  "episode_lengths_max": 48,
+  "budget_level": "high",
+  "reward": "raw",
+  "state_variant": "full",
+  "behavior_policy": "value-proportional",
+  "behavior_coef": 1.0,
+  "behavior_seed": 0,
+  "observation_shape": [
+    11606,
+    11
+  ],
+  "action_shape": [
+    11606,
+    1
+  ]
+}

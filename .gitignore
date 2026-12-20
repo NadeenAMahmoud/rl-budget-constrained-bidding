@@ -54,3 +54,6 @@ Thumbs.db
 # External handoff and large datasets
 handoff/
 *.zip
+offline_rl/data/transitions/*.npz
+d3rlpy_logs/
+*.d3

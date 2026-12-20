@@ -1,9 +1,31 @@
 {
-  "status": "unfinished",
+  "status": "done",
   "algorithm": "CQL",
   "seed": 0,
   "budget": "medium",
   "reward_variant": "raw",
   "state_variant": "full",
-  "error": "[Errno 2] No such file or directory: 'environment/outputs/full/run_config.json'"
+  "config": {
+    "batch_size": 256,
+    "gamma": 0.99,
+    "actor_learning_rate": 0.0001,
+    "critic_learning_rate": 0.0003,
+    "conservative_weight": 5.0,
+    "n_action_samples": 10,
+    "n_critics": 2,
+    "tau": 0.005
+  },
+  "run_dir": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0",
+  "trained": true,
+  "model_checkpoint": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0/final_model.d3",
+  "training_curves": "/Users/yasminhegy/Downloads/rl-budget-constrained-bidding/results/offline/CQL_medium_raw_full_seed0/training_curves.csv",
+  "train_seconds": 93.37757205963135,
+  "val": {
+    "split": "val",
+    "episodes": 96,
+    "mean_total_conversions": 25.59375,
+    "mean_total_spend": 1850.9558348999515,
+    "mean_budget_utilization": 0.6740882303646063,
+    "hard_budget_violations": 0
+  }
 }

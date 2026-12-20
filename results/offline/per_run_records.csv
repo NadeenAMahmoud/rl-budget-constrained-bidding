@@ -1,2 +1,2 @@
-run_id,algorithm,seed,budget_level,reward_variant,state_variant,status,split
-CQL_medium_raw_full_seed0,CQL,0,medium,raw,full,unfinished,val
+run_id,algorithm,seed,budget_level,reward_variant,state_variant,status,split,episodes,mean_total_conversions,mean_total_spend,mean_budget_utilization,hard_budget_violations
+CQL_medium_raw_full_seed0,CQL,0,medium,raw,full,done,val,96,25.59375,1850.9558348999515,0.6740882303646063,0
