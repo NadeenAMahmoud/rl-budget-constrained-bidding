@@ -193,7 +193,7 @@ def _summarize_single_group(
     if "total_expected_conversions" in group_df.columns:
         row["total_expected_conversions_mean"] = float(group_df["total_expected_conversions"].mean())
     if "cpa_violation" in group_df.columns:
-        row["cpa_violation_rate"] = float(group_df["cpa_violation"].astype(bool).mean())
+        row["cpa_violation_rate"] = float(group_df["cpa_violation"].astype(float).mean())
     if "score" in group_df.columns:
         row["score_mean"] = float(group_df["score"].mean())
         row["score_iqm"] = interquartile_mean(group_df["score"].to_numpy(dtype=np.float64))

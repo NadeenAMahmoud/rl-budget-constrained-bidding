@@ -137,6 +137,23 @@ class TestEvaluationMetrics(unittest.TestCase):
         self.assertAlmostEqual(failures.loc[0, "cpa_violation_rate"], 0.5)
         self.assertAlmostEqual(failures.loc[0, "early_exhaustion_rate"], 0.5)
 
+    def test_fractional_cpa_violation_rate_uses_float_mean(self) -> None:
+        df = pd.DataFrame(
+            [
+                {"period": 16, "advertiser": 0, "budget": 100.0, "total_spend": 90.0,
+                 "total_conversions": 10.0, "budget_utilization": 0.9,
+                 "hard_budget_violation": False, "cpa_violation": 0.0},
+                {"period": 16, "advertiser": 1, "budget": 100.0, "total_spend": 95.0,
+                 "total_conversions": 9.0, "budget_utilization": 0.95,
+                 "hard_budget_violation": False, "cpa_violation": 1.0 / 3.0},
+                {"period": 16, "advertiser": 2, "budget": 100.0, "total_spend": 100.0,
+                 "total_conversions": 8.0, "budget_utilization": 1.0,
+                 "hard_budget_violation": False, "cpa_violation": 2.0 / 3.0},
+            ]
+        )
+        summary = summarize_episodes(df, n_resamples=200, seed=0)
+        self.assertAlmostEqual(float(summary["cpa_violation_rate"].iloc[0]), 1.0 / 3.0, places=9)
+
 
 if __name__ == "__main__":
     unittest.main()

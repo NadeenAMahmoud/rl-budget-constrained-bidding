@@ -13,5 +13,13 @@
   "online_rl_source": "feature/online-rl@79a5325 (delivered test episodes)",
   "offline_rl_source": "feature/offline-rl@a75aceb (checkpoints evaluated here)",
   "rl_campaign_aggregation": "per-campaign mean over 3 seeds for paired tests; seed-level table separate",
-  "elapsed_sec": 138.4
+  "elapsed_sec": 138.4,
+  "total_test_episode_evaluations": 10944,
+  "run_status_dedup_note": "run_status.csv has 21 rows / 21 unique run_id (explicit drop_duplicates added defensively)",
+  "cpa_violation_fix_note": "Fixed evaluation.py _summarize_single_group to use float mean instead of astype(bool).mean() so seed-averaged fractional cpa_violation values are not inflated.",
+  "training_steps_comparison": {
+    "online_rl_SAC_timesteps_per_run": 200000,
+    "offline_rl_CQL_timesteps_per_run": 5000,
+    "note": "CQL used a 5,000-step deadline training horizon on CUDA (single value-proportional coef=1.0 behavior policy) vs. 200,000 steps per SAC run. Treat CQL results as a deadline-horizon comparison, not compute-matched to SAC."
+  }
 }

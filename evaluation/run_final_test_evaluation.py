@@ -90,6 +90,7 @@ def build_rl_run_records() -> list[dict]:
                 "hard_budget_violations": int(r["hard_budget_violations"]),
             })
     status = pd.read_csv(TEAM / "offline_rl" / "code" / "results__offline__run_status.csv")
+    status = status.drop_duplicates(subset=["run_id"], keep="last").reset_index(drop=True)
     for _, r in status.iterrows():
         rec_path = TEAM / "offline_rl" / "runs" / r["run_id"] / "record.json"
         model_path = TEAM / "offline_rl" / "runs" / r["run_id"] / "final_model.d3"
@@ -206,6 +207,7 @@ def main() -> None:
                          .read_text(encoding="utf-8"))
     hp = off_cfg["frozen_hyperparameters"]
     status = pd.read_csv(TEAM / "offline_rl" / "code" / "results__offline__run_status.csv")
+    status = status.drop_duplicates(subset=["run_id"], keep="last").reset_index(drop=True)
 
     # 3a. Loading sanity check: reproduce one of Yasmin's recorded validation means exactly.
     chk = status[status.run_id == "CQL_medium_raw_full_seed0"].iloc[0]
