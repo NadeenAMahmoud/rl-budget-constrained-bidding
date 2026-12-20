@@ -1,0 +1,17 @@
+{
+  "split": "test (periods 16-19, 192 campaigns, eval_seed 1000, hard budget)",
+  "env_version": "2026-12-18",
+  "data_fingerprint": "9af738468a61994e",
+  "run_config_fingerprint": "bb8274cca9ef7b08",
+  "max_bid_coef": 12.5,
+  "cql_load_check": {
+    "run_id": "CQL_medium_raw_full_seed0",
+    "reproduced_val_mean": 25.677083333333332,
+    "recorded_val_mean": 25.677083333333332,
+    "abs_diff": 0.0
+  },
+  "online_rl_source": "feature/online-rl@79a5325 (delivered test episodes)",
+  "offline_rl_source": "feature/offline-rl@a75aceb (checkpoints evaluated here)",
+  "rl_campaign_aggregation": "per-campaign mean over 3 seeds for paired tests; seed-level table separate",
+  "elapsed_sec": 138.4
+}

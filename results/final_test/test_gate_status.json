@@ -1,0 +1,28 @@
+{
+  "gate_open": true,
+  "scope": "revised_21_runs_per_rl_method",
+  "mentor_confirmed_three_seeds": true,
+  "non_rl_ready": [
+    "contextual_bandit",
+    "fixed",
+    "lp_pacing",
+    "pid",
+    "value_proportional"
+  ],
+  "non_rl_missing": [],
+  "rl_counts": {
+    "offline_rl": {
+      "expected": 21,
+      "completed": 21
+    },
+    "online_rl": {
+      "expected": 21,
+      "completed": 21
+    }
+  },
+  "missing_rl_specs": {
+    "offline_rl": [],
+    "online_rl": []
+  },
+  "blockers": []
+}

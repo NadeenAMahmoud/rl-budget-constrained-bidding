@@ -1,34 +1,45 @@
-# Paper Contribution Outline — Abdelrahman Shady (Updated Revised Scope)
+# Paper Results & Contribution Summary — Abdelrahman Shady (FINAL)
 
-> **Rule:** Only validation-split numbers (periods 13–15, 96 episodes) are recorded here. Do **not** insert held-out test claims or 7-method conclusions until test evaluation completes after RL delivery and mentor confirmation.
-
----
-
-## 1. Related Work (Draft Structure)
-- **Budget-Constrained Real-Time Bidding (RTB):** Fixed bidding, value-proportional bidding (`bid = coef * pValue * CPA`), PID feedback pacing, and LP primal-dual shadow-price pacing.
-- **Bandits & Reinforcement Learning for Auto-Bidding:** One-step contextual bandits (Disjoint LinUCB, $\gamma = 0$) vs. sequential MDPs ($\gamma = 1.0$) in AuctionNet (online SAC vs. offline CQL).
-- **Rigorous RL Evaluation:** IQM and bootstrap 95% CIs (Agarwal et al., 2021) with run/seed-level aggregation to avoid episode-level pseudoreplication.
+> **Source:** Held-out test evaluation on AuctionNet periods `16–19` (192 campaigns, `eval_seed = 1000`, `ENV_VERSION = 2026-12-18`, `data_fingerprint = 9af738468a61994e`, `max_bid_coef = 12.5`, hard budget). All **10,944** test rollouts passed schema validation with **0 hard-budget violations**.
 
 ---
 
-## 2. Advanced Non-RL Baselines (Methods Section — Implemented & Validated)
-- **LP Pacing (`lp_pacing`):** Calibrates per-campaign shadow prices $\lambda^*$ on **training periods only (7–12)** using `v_j = pValue_j * cpa_target` and competitor prices `p_j`, selecting between static dual anchors (`q25/q40/median/q60/q75`) and online mirror-descent pacing (`dual_adaptive`) over `spend_schedule` using 20 validation trials per budget.
-- **Contextual Bandit (`contextual_bandit`):** Disjoint LinUCB over a discrete grid of bid coefficients (`narrow7` / `wide8`), trained strictly on **training periods (7–12)** with normalized one-step conversion reward (`gamma = 0`, `raw` and `shaped` variants) and evaluated **frozen greedy** on validation/test.
+## 1. Main Held-Out Test Comparison (Full State, 192 Campaigns)
+
+| Method / Arm | Low (0.5x) Mean (IQM) | Medium (1.0x) Mean (IQM) | High (2.0x) Mean (IQM) | Agg. CPA (L / M / H) | CPA Viol. (L / M / H) | Score Mean (L / M / H) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `fixed` | 8.95 (7.77) | 17.31 (15.08) | 34.20 (29.68) | 174.6 / 180.6 / 182.7 | 0.896 / 0.932 / 0.964 | 3.91 / 6.24 / 10.43 |
+| `contextual_bandit` (LinUCB, γ=0) | 14.11 (12.43) | 25.63 (23.21) | 50.96 (45.44) | 106.6 / 116.7 / 119.5 | 0.797 / 0.870 / 0.911 | 9.48 / 14.40 / 27.35 |
+| `value_proportional` | 16.96 (14.73) | 30.46 (26.50) | 53.63 (47.52) | 84.9 / 86.2 / 109.4 | 0.542 / 0.495 / 0.865 | 14.60 / 27.05 / 33.85 |
+| `lp_pacing` (train-only dual) | 16.83 (14.82) | 30.29 (26.56) | 54.68 (52.02) | 73.4 / 84.3 / 105.3 | 0.260 / 0.464 / 0.620 | 16.18 / 27.52 / 38.13 |
+| `offline_rl` (`CQL`, raw, 3 seeds) | 15.76 (14.22) | 27.63 (25.78) | 41.29 (40.35) | **66.5** / 72.7 / **73.9** | 0.318 / 0.245 / **0.172** | 15.43 / 27.22 / 41.01 |
+| `offline_rl` (`CQL`, shaped, 3 seeds) | 15.88 (14.12) | 27.37 (25.62) | 41.73 (40.78) | 68.1 / **72.0** / 73.9 | 0.339 / **0.214** / 0.188 | 15.50 / 27.00 / 41.42 |
+| `online_rl` (`SAC`, raw, 3 seeds) | 16.95 (16.27) | 32.84 (31.36) | 60.55 (57.43) | 92.0 / 95.0 / 102.6 | 0.708 / 0.708 / 0.688 | 13.13 / 24.89 / 42.92 |
+| `online_rl` (`SAC`, shaped, 3 seeds) | 16.89 (15.87) | 31.66 (30.03) | 59.41 (55.90) | 92.2 / 97.4 / 103.0 | 0.745 / 0.745 / 0.729 | 12.96 / 23.31 / 42.27 |
+| **`pid`** | **19.13 (17.78)** | **35.21 (32.45)** | **63.44 (59.71)** | 70.4 / 81.9 / 93.0 | 0.302 / 0.417 / 0.531 | **17.84 / 30.42 / 49.08** |
+
+*RL rows show campaign-level means/IQMs after averaging each method's 3 seeds per campaign. Seed-level means/SDs/bootstrap CIs are reported separately in `results/final_test/rl_seed_level_summary.csv`.*
 
 ---
 
-## 3. Evaluation Pipeline & Revised-Scope Protocol
-- **Environment:** Patched `AuctionEnv` (`ENV_VERSION = 2026-12-18`, float64 hard-budget fix, `data_fingerprint = 9af738468a61994e`, `price_source = competitor`, `max_bid_coef = 12.5`).
-- **Chronological Splits:** Train `7–12` (288 ep), Validation `13–15` (144 ep; fixed 96-ep subset), Held-out Test `16–19` (192 ep; untouched).
-- **Metrics:** Primary metric `total_conversions` (AuctionNet has no revenue/ROAS data). Secondary metrics: `total_spend`, `budget_utilization`, `aggregate_cpa`, `cpa_violation_rate`, `hard_budget_violations`, official `score`, `last_tick`.
-- **Revised Matrix:** `3` budgets (`0.5x`, `1.0x`, `2.0x`) × `2` rewards (`raw`, `shaped`) × `3` seeds (`0, 1, 2`) = 18 main runs + 3 `medium/shaped` state-ablation runs (removing `budget_left_ratio`, `remaining_budget_ref`, `last_spend_ref`) = **21 runs per RL method (42 total; 0 soft-budget)**.
-- **Test Gate:** Enforced by `evaluation/test_gate.py`; blocks test evaluation until all 5 non-RL baselines are frozen, both RL methods deliver 21/21 valid runs with 0 hard-budget violations, and the mentor confirms the 3-seed scope.
+## 2. State Ablation — Medium / Shaped Only (Separate from Main Results)
+
+| Method | Full State (11 feat.) | No-Budget Features (8 feat.) | Paired Δ (No-Budget − Full) | Wilcoxon p |
+| :--- | :---: | :---: | :---: | :---: |
+| `online_rl` (`SAC`) | 31.66 ± 0.38 | 16.81 ± 0.75 | **−14.86** [−16.48, −13.25] | `2.04e-31` |
+| `offline_rl` (`CQL`) | 27.37 ± 0.23 | 27.17 ± 0.17 | −0.20 [−0.36, −0.05] | `0.013` |
 
 ---
 
-## 4. Empirical Comparisons & Failure Analysis
-- **Validation-Only 5 Non-RL Benchmark (Complete — `results/advanced_baselines/non_rl_val_summary.csv`):**
-  - Low / Medium / High mean conversions: `fixed` (9.60 / 18.60 / 35.04), `contextual_bandit` (14.18 / 24.80 / 50.80), `value_proportional` (16.93 / 30.89 / 53.69), `lp_pacing` (17.07 / 30.56 / 53.88), `pid` (18.42 / 34.78 / 60.36).
-  - Key insight: `lp_pacing` substantially reduces CPA violation rate vs. `value_proportional` across all budgets (0.292 vs 0.521 on low; 0.438 vs 0.490 on medium; 0.625 vs 0.813 on high). `contextual_bandit` beats `fixed` decisively (+4.6 to +15.8 conv) but exhausts budgets early (mean `last_tick` 17.2–26.0) due to $\gamma = 0$.
-- **Held-out Test 7-Method Comparison (`low/medium/high`, `raw` vs. `shaped`, state ablation):** `[TODO — blocked until Nadeen 21 SAC runs, Yasmin 21 CQL runs, and mentor 3-seed confirmation]`
-- **Limitations:** Replay assumption (fixed competitor bids), ignored slot exposure, equal value per conversion (no revenue/ROAS), reduced statistical power from 3 seeds, and state ablation limited to `medium / shaped`.
+## 3. Core Scientific Findings
+1. **PID pacing outperformed every RL and non-RL method** on total conversions and AuctionNet score at all three budgets (paired Wilcoxon `p ≤ 1.5e-4` low, `p ≤ 1.1e-5` medium, `p ≤ 1.6e-4` high).
+2. **Online RL (`SAC`) ranked second on conversion volume** on medium/high budgets, beating `lp_pacing` (`+2.55` conv on medium, `p = 0.013`; `+5.87` on high, `p = 3.4e-10`), `value_proportional`, `contextual_bandit`, `offline_rl`, and `fixed`. However, `SAC` overspent aggressively relative to target CPA (69–75% CPA violation rate).
+3. **Shaped reward did not outperform raw reward** for `SAC` on conversions (low 16.89 vs 16.95, medium 31.66 vs 32.84, high 59.41 vs 60.55).
+4. **Offline RL (`CQL`, 5k steps) was highly CPA-efficient but under-spent high budgets** (utilization `0.59–0.60`), achieving the lowest CPA violation rates on medium/high (`0.172–0.245`) and beating `SAC` on official AuctionNet score on low (`15.50` vs `13.13`) and medium (`27.22` vs `24.89`).
+5. **Budget features are critical for online RL (`SAC`: −14.86 conv when removed),** whereas conservative `CQL` barely shifted (−0.20 conv) because it remained close to the budget-agnostic value-proportional behavior policy.
+
+## 4. Limitations
+- **3 seeds (`0, 1, 2`)** reduce statistical power (mentor-approved revised scope).
+- **State ablation applies only to `medium / shaped`.**
+- **CQL deadline horizon:** 5,000 CQL steps per run (vs. 200k for SAC) trained on a single `value-proportional` (`coef = 1.0`) behavior policy.
+- **Replay simulator:** fixed logged competitor prices, ignored slot exposure, no monetary revenue/ROAS data (CPA and official `score` reported instead).

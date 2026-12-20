@@ -16,8 +16,10 @@ data/raw/
 data/processed/
 data/downloads/
 results/rl-project/
+results/team_inputs/
 results/__results___files/
 results/.virtual_documents/
+*.d3
 *.npy
 *.npz
 *.parquet
